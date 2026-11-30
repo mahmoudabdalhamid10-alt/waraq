@@ -469,18 +469,31 @@ _DEMO_CACHE: dict = {}
 
 
 def _demo_key_text(payload: dict) -> dict:
-    """Make sure the sample payload carries its marking scheme as plain text.
+    """Build the sample paper's marking scheme as plain text.
 
     The demo answer screen grades through /api/grade-sheet, which needs the key
     text; without it every item comes back unscored with an empty reference.
+    Prefer the bundled answer key (it covers essays too), then fall back to the
+    reference stored on each graded item.
     """
-    if payload.get("key_text"):
-        return payload
+    lang = payload.get("lang") or "en"
+    key_file = SAMPLES / ("answer_key_ar.json" if lang == "ar" else "answer_key_en.json")
+    try:
+        keys = json.loads(key_file.read_text(encoding="utf-8")) if key_file.exists() else {}
+    except Exception:
+        keys = {}
+    items = ((payload.get("session") or {}).get("items") or [])
     lines = []
-    for it in ((payload.get("session") or {}).get("items") or []):
-        ref = (it.get("reference") or it.get("expected") or "").strip()
+    for q in payload.get("questions") or []:
+        num = str(q.get("number"))
+        ref = (keys.get(num) or "").strip()
+        if not ref:
+            for it in items:
+                if str(it.get("number")) == num:
+                    ref = (it.get("reference") or it.get("expected") or "").strip()
+                    break
         if ref:
-            lines.append(f'{it.get("number")}. {ref}')
+            lines.append(f"{num}. {ref}")
     payload["key_text"] = "\n".join(lines)
     return payload
 
