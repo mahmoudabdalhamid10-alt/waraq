@@ -18,6 +18,20 @@ _FOOTER = re.compile(r"(?:ورق\s*[-–]\s*ورقة تدريب|Waraq\s*[-–]\s
 _TRAIL_MARK = re.compile(r"\s*\(?\d{1,2}\)?\s*(?:درجات?|درجة|marks?)\b\.?\s*$", re.I)
 
 
+_HEADER_LINE = re.compile(
+    r"(?i)(?:\bname\s*[:.]|\bseat\s*(?:no|number|[:.])|\bstudent\s*(?:name|id)|\btotal\s*marks?"
+    r"|\btime\s*[:.]|\bdate\s*[:.]|\buniversity|\bfaculty|الاسم|رقم\s*الجلوس|الزمن|الجامعة|الكلية|\.{4,})"
+)
+
+
+def _junk_line(line: str) -> bool:
+    """Header lines (name / seat / time) and lines the OCR mostly mangled."""
+    if _HEADER_LINE.search(line):
+        return True
+    letters = sum(1 for ch in line if ch.isalpha())
+    return len(line) >= 14 and letters / len(line) < 0.45
+
+
 def _clean(text: str) -> str:
     """Drop OCR noise: mark-only lines, page footers, trailing mark tokens."""
     text = _FOOTER.split(text)[0]
@@ -25,7 +39,7 @@ def _clean(text: str) -> str:
     out = []
     for ln in lines:
         ln = _TRAIL_MARK.sub("", ln.strip())
-        if ln:
+        if ln and not _junk_line(ln):
             out.append(ln)
     return "\n".join(out).strip()
 
