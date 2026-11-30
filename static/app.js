@@ -78,7 +78,20 @@ Object.assign(T.ar, {
   f4t: "تصدير نتائج الفصل", f4s: "Excel وCSV وPDF من لوحة المدرّس.",
   f5t: "شرح لكل سؤال غلط", f5s: "سبب الغلط والإجابة الصح، بالعربي أو الإنجليزي.",
   f6t: "تنبيه تشابه الإجابات", f6s: "يرشّح إجابات متشابهة للمراجعة، مش حكم نهائي.",
-  clH: "ابدأ بورقة واحدة", clS: "مفيش تسجيل ومفيش حساب: صوّر، جاوب، واعرف مستواك."
+  clH: "ابدأ بورقة واحدة", clS: "مفيش تسجيل ومفيش حساب: صوّر، جاوب، واعرف مستواك.",
+  priceH: "أسعار للمدرّسين والسناتر",
+  priceS: "أول امتحان مجاني بالكامل. بعد كده خطة شهرية بسيطة تدفعها بفودافون كاش. مفيش كارت بنك ومفيش رسوم مخفية.",
+  plan1N: "خطة المدرّس", plan2N: "خطة السنتر", perMonth: "ج.م / شهر", perMonth2: "ج.م / شهر",
+  plan1a: "امتحانات غير محدودة", plan1b: "تصحيح وشرح لكل سؤال",
+  plan1c: "لوحة نتائج الفصل والتصدير Excel وPDF", plan1d: "مدرّس واحد",
+  plan2a: "كل حاجة في خطة المدرّس", plan2b: "حتى 5 مدرّسين على حساب واحد",
+  plan2c: "فصل لكل مدرّس وتقارير للسنتر", plan2d: "دعم على واتساب",
+  popBadge: "الأكثر طلبًا", planCta: "اطلب الخطة", planCta2: "اطلب خطة السنتر",
+  leadH: "اطلب الخطة", leadS: "اكتب اسمك ورقمك وهنكلمك. مفيش تسجيل ومفيش حساب.",
+  leadName: "الاسم", leadPhone: "رقم الموبايل (فودافون كاش)",
+  leadStudents: "عدد الطلبة أو المدرّسين", leadPlan: "الخطة", leadCta: "ابعت الطلب",
+  leadOk: "وصلنا طلبك. هنكلمك على واتساب خلال يوم، ونبعتلك رقم فودافون كاش والتفعيل.",
+  leadErr: "اكتب اسمك ورقم موبايل صحيح."
 });
 Object.assign(T.en, {
   navHow: "How it works", navDemo: "Try it", navFeatures: "Features",
@@ -101,7 +114,20 @@ Object.assign(T.en, {
   f4t: "Class results export", f4s: "Excel, CSV and PDF from the teacher dashboard.",
   f5t: "An explanation for every miss", f5s: "Why it was wrong and the right answer, in Arabic or English.",
   f6t: "Similar-answer flags", f6s: "Surfaces look-alike answers for review, not as a verdict.",
-  clH: "Start with one paper", clS: "No sign-up and no account: photograph, answer, and see where you stand."
+  clH: "Start with one paper", clS: "No sign-up and no account: photograph, answer, and see where you stand.",
+  priceH: "Pricing for tutors and centers",
+  priceS: "The first exam is free. After that a simple monthly plan paid by Vodafone Cash. No card, no hidden fees.",
+  plan1N: "Tutor plan", plan2N: "Center plan", perMonth: "EGP / month", perMonth2: "EGP / month",
+  plan1a: "Unlimited exams", plan1b: "Grading and an explanation per question",
+  plan1c: "Class dashboard with Excel and PDF export", plan1d: "One teacher",
+  plan2a: "Everything in the tutor plan", plan2b: "Up to 5 teachers on one account",
+  plan2c: "A class per teacher plus center reports", plan2d: "WhatsApp support",
+  popBadge: "Most chosen", planCta: "Request this plan", planCta2: "Request the center plan",
+  leadH: "Request a plan", leadS: "Leave your name and number and we will call you. No sign-up, no account.",
+  leadName: "Name", leadPhone: "Mobile number (Vodafone Cash)",
+  leadStudents: "Number of students or teachers", leadPlan: "Plan", leadCta: "Send the request",
+  leadOk: "We got your request. We will contact you on WhatsApp within a day and send the Vodafone Cash number and activation.",
+  leadErr: "Enter your name and a valid mobile number."
 });
 
 const esc = (s) => window.WaraqUI.esc(s);
@@ -400,6 +426,42 @@ $("btn-type-go").onclick = async () => {
   } finally { $("btn-type-go").disabled = false; }
 };
 $("key-text").addEventListener("input", () => { state.keyText = $("key-text").value; });
+
+const leadForm = $("lead-form");
+if (leadForm) {
+  document.querySelectorAll(".plan-btn").forEach((btn) => {
+    btn.onclick = () => {
+      $("lead-plan").value = btn.dataset.plan || "teacher";
+      $("lead-name").focus();
+      $("lead-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  });
+  leadForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("lead-name").value.trim();
+    const phone = $("lead-phone").value.trim();
+    const digits = phone.replace(/\D/g, "");
+    if (name.length < 2 || digits.length < 10) { toast(t("leadErr")); return; }
+    const btn = leadForm.querySelector("button[type=submit]");
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name, phone, plan: $("lead-plan").value,
+          students: $("lead-students").value.trim()
+        })
+      });
+      if (!res.ok) throw new Error("bad");
+      $("lead-ok").hidden = false;
+      leadForm.reset();
+    } catch (err) {
+      toast(t("err"));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
 
 const params = new URLSearchParams(location.search);
 setLang(params.get("lang") === "en" ? "en" : "ar");

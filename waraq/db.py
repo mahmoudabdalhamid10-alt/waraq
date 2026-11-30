@@ -28,6 +28,9 @@ def init():
             rid TEXT PRIMARY KEY, code TEXT, student TEXT, answers TEXT,
             items TEXT, total INTEGER, created_at TEXT);
         CREATE INDEX IF NOT EXISTS idx_results_code ON results(code);
+        CREATE TABLE IF NOT EXISTS leads(
+            id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, phone TEXT,
+            plan TEXT, students TEXT, note TEXT, created_at TEXT);
         """)
         _migrate(c)
 
@@ -157,3 +160,21 @@ def class_summary(code):
         "per_question": [{"number": k, "average": round(sum(v) / len(v))}
                          for k, v in sorted(per_question.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)],
     }
+
+
+def create_lead(name, phone, plan, students, note=""):
+    """A subscription request from the pricing page (no account needed)."""
+    init()
+    with _conn() as c:
+        cur = c.execute(
+            "INSERT INTO leads(name, phone, plan, students, note, created_at) VALUES(?,?,?,?,?,?)",
+            (name, phone, plan, students, note, now()))
+        return cur.lastrowid
+
+
+def list_leads(limit=300):
+    init()
+    with _conn() as c:
+        return [dict(r) for r in c.execute(
+            "SELECT id, name, phone, plan, students, note, created_at FROM leads "
+            "ORDER BY id DESC LIMIT ?", (limit,)).fetchall()]

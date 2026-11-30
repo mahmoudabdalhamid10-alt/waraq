@@ -617,6 +617,51 @@ def demo_paper(lang: str = "ar"):
 
 
 # ---------------------------------------------------------------- teacher API
+def _leads_key() -> str:
+    """Unguessable key for the leads page, derived from the server's secret."""
+    base = os.environ.get("WARAQ_ADMIN_KEY") or os.environ.get("WARAQ_LLM_KEY") or ""
+    return hashlib.sha256((base + "|waraq-leads").encode()).hexdigest()[:20]
+
+
+@app.post("/api/leads")
+async def create_lead(request: Request):
+    """Pricing page request: name + phone, no account. Nothing is charged here."""
+    try:
+        data = await request.json()
+    except Exception:
+        return JSONResponse({"error": "bad_request"}, status_code=400)
+    name = security.clean_text(data.get("name"), 80, single_line=True)
+    phone = security.clean_text(data.get("phone"), 24, single_line=True)
+    plan = security.clean_text(data.get("plan"), 16, single_line=True)
+    students = security.clean_text(data.get("students"), 16, single_line=True)
+    digits = "".join(ch for ch in phone if ch.isdigit())
+    if len(name) < 2 or len(digits) < 10:
+        return JSONResponse({"error": "invalid"}, status_code=400)
+    if plan not in ("teacher", "center"):
+        plan = "teacher"
+    lead_id = db.create_lead(name, phone, plan, students)
+    return {"ok": True, "id": lead_id}
+
+
+@app.get("/admin/leads")
+def admin_leads(k: str = ""):
+    """Private list of plan requests, for the owner only (key derived from the server secret)."""
+    if not security.same(k, _leads_key()):
+        return JSONResponse({"error": "not_found"}, status_code=404)
+    rows = db.list_leads()
+    body = "".join(
+        f"<tr><td>{r['created_at'][:16].replace('T', ' ')}</td><td>{r['name']}</td>"
+        f"<td dir=ltr>{r['phone']}</td><td>{r['plan']}</td><td>{r['students']}</td></tr>"
+        for r in rows) or "<tr><td colspan=5>لا يوجد طلبات بعد</td></tr>"
+    html = ("<!doctype html><meta charset=utf-8><title>طلبات الخطط</title>"
+            "<style>body{font-family:system-ui;margin:24px;direction:rtl}"
+            "table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;"
+            "padding:8px;text-align:right;font-size:15px}th{background:#f3f4f6}</style>"
+            f"<h1>طلبات الخطط ({len(rows)})</h1><table><tr><th>التاريخ</th><th>الاسم</th>"
+            f"<th>الموبايل</th><th>الخطة</th><th>طلبة</th></tr>{body}</table>")
+    return Response(html, media_type="text/html; charset=utf-8")
+
+
 @app.post("/api/papers")
 def create_paper(body: PaperIn, request: Request):
     text = security.clean_text(body.text, 20000)

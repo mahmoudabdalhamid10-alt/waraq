@@ -123,6 +123,65 @@
         </div>
       </section>
 
+      <section class="band" id="pricing">
+        <div class="price-head">
+          <h2 data-i18n="priceH">أسعار للمدرّسين والسناتر</h2>
+          <p data-i18n="priceS">أول امتحان مجاني بالكامل. بعد كده خطة شهرية بسيطة تدفعها بفودافون كاش. مفيش كارت بنك ومفيش رسوم مخفية.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <div class="plan-name" data-i18n="plan1N">خطة المدرّس</div>
+            <div class="plan-price"><b>149</b><span data-i18n="perMonth">ج.م / شهر</span></div>
+            <ul>
+              <li data-i18n="plan1a">امتحانات غير محدودة</li>
+              <li data-i18n="plan1b">تصحيح وشرح لكل سؤال</li>
+              <li data-i18n="plan1c">لوحة نتائج الفصل والتصدير Excel وPDF</li>
+              <li data-i18n="plan1d">مدرّس واحد</li>
+            </ul>
+            <button class="cta small plan-btn" data-plan="teacher" data-i18n="planCta">اطلب الخطة</button>
+          </div>
+          <div class="plan pop">
+            <div class="plan-badge" data-i18n="popBadge">الأكثر طلبًا</div>
+            <div class="plan-name" data-i18n="plan2N">خطة السنتر</div>
+            <div class="plan-price"><b>399</b><span data-i18n="perMonth2">ج.م / شهر</span></div>
+            <ul>
+              <li data-i18n="plan2a">كل حاجة في خطة المدرّس</li>
+              <li data-i18n="plan2b">حتى 5 مدرّسين على حساب واحد</li>
+              <li data-i18n="plan2c">فصل لكل مدرّس وتقارير للسنتر</li>
+              <li data-i18n="plan2d">دعم على واتساب</li>
+            </ul>
+            <button class="cta small plan-btn" data-plan="center" data-i18n="planCta2">اطلب خطة السنتر</button>
+          </div>
+        </div>
+        <div class="leadwrap">
+          <h3 data-i18n="leadH">اطلب الخطة</h3>
+          <p data-i18n="leadS">اكتب اسمك ورقمك وهنكلمك. مفيش تسجيل ومفيش حساب.</p>
+          <form class="leadform" id="lead-form">
+            <div class="leadrow">
+              <label data-i18n="leadName">الاسم</label>
+              <input id="lead-name" name="name" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="leadrow">
+              <label data-i18n="leadPhone">رقم الموبايل (فودافون كاش)</label>
+              <input id="lead-phone" name="phone" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="24" required>
+            </div>
+            <div class="leadrow">
+              <label data-i18n="leadStudents">عدد الطلبة أو المدرّسين</label>
+              <input id="lead-students" name="students" inputmode="numeric" maxlength="16">
+            </div>
+            <div class="leadrow">
+              <label data-i18n="leadPlan">الخطة</label>
+              <select id="lead-plan" name="plan">
+                <option value="teacher" data-i18n="plan1N">خطة المدرّس</option>
+                <option value="center" data-i18n="plan2N">خطة السنتر</option>
+              </select>
+            </div>
+            <button class="cta" type="submit" data-i18n="leadCta">ابعت الطلب</button>
+            <p class="leadok" id="lead-ok" hidden data-i18n="leadOk">وصلنا طلبك. هنكلمك على واتساب خلال يوم، ونبعتلك رقم فودافون كاش والتفعيل.</p>
+          </form>
+        </div>
+      </section>
+
       <section class="band closing">
         <div>
           <h2 data-i18n="clH">ابدأ بورقة واحدة</h2>
