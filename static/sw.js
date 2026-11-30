@@ -1,5 +1,5 @@
 /* Waraq service worker: app shell offline, never cache private result pages. */
-const CACHE = "waraq-v2";
+const CACHE = "waraq-v3";
 const SHELL = [
   "/", "/static/styles.css", "/static/pwa.js", "/static/app.js", "/static/grader.js",
   "/static/exam.js", "/static/result.js", "/static/teacher.js", "/static/offline.html",
@@ -36,13 +36,11 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
+  // network first so a deploy is visible on the next load; the cache still covers offline
   event.respondWith(
-    caches.match(req).then((hit) => {
-      const network = fetch(req).then((res) => {
-        if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())).catch(() => {});
-        return res;
-      }).catch(() => hit);
-      return hit || network;
-    })
+    fetch(req).then((res) => {
+      if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())).catch(() => {});
+      return res;
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match("/static/offline.html")))
   );
 });
