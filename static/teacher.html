@@ -10,7 +10,7 @@
 </head>
 <body dir="rtl">
 <div class="banner" id="offline-banner" role="status">بدون إنترنت · بعض الإجراءات محتاجة نت</div>
-<div class="app">
+<div class="app wide">
   <header class="top">
     <div class="brand"><span class="mark">و</span><span data-i18n="brand">ورق</span></div>
     <button class="langbtn" id="langbtn" aria-label="Switch language" lang="en">EN</button>
@@ -50,48 +50,53 @@
       <h1 id="dash-title">—</h1>
       <p class="sub" id="dash-sub"></p>
 
-      <div class="hero">
-        <div class="lbl" data-i18n="avgL">متوسط الفصل</div>
-        <div class="big" id="hero-avg">0</div>
-        <p id="hero-note"></p>
-      </div>
-
-      <div class="card">
-        <div class="code"><span data-i18n="shareL">لينك الطلبة</span><b id="share-url">—</b><button class="mini" id="copy" data-i18n="copy">نسخ</button></div>
-        <div class="stat">
+      <div class="hero dashhero">
+        <div class="dashhero-main">
+          <div class="lbl" data-i18n="avgL">متوسط الفصل</div>
+          <div class="big" id="hero-avg">0</div>
+          <p id="hero-note"></p>
+        </div>
+        <div class="dashhero-stats">
           <div><b id="stat-count">0</b><span data-i18n="statCount">تسليم</span></div>
           <div><b id="stat-avg">0</b><span data-i18n="statAvg">المتوسط</span></div>
           <div><b id="stat-q">0</b><span data-i18n="statQ">أسئلة</span></div>
         </div>
-        <div class="row3">
-          <button class="cta small ghost" id="exp-csv" data-i18n="expCsv">CSV</button>
-          <button class="cta small ghost" id="exp-xlsx" data-i18n="expXlsx">Excel</button>
-          <button class="cta small ghost" id="exp-pdf" data-i18n="expPdf">PDF</button>
-          <button class="cta small ghost" id="refresh" data-i18n="refresh">تحديث</button>
+      </div>
+
+      <div class="dashgrid">
+        <div class="card">
+          <h2 data-i18n="shareH">لينك الطلبة والتصدير</h2>
+          <div class="code"><span data-i18n="shareL">لينك الطلبة</span><b id="share-url">—</b><button class="mini" id="copy" data-i18n="copy">نسخ</button></div>
+          <div class="row3">
+            <button class="cta small ghost" id="exp-csv" data-i18n="expCsv">CSV</button>
+            <button class="cta small ghost" id="exp-xlsx" data-i18n="expXlsx">Excel</button>
+            <button class="cta small ghost" id="exp-pdf" data-i18n="expPdf">PDF</button>
+            <button class="cta small ghost" id="refresh" data-i18n="refresh">تحديث</button>
+          </div>
+          <div id="exp-msg" class="hint" role="status"></div>
         </div>
-        <div id="exp-msg" class="hint" role="status"></div>
-      </div>
 
-      <div class="card">
-        <h2 data-i18n="perQH">متوسط كل سؤال</h2>
-        <div class="bars" id="per-q"></div>
-      </div>
+        <div class="card">
+          <h2 data-i18n="perQH">متوسط كل سؤال</h2>
+          <div class="bars" id="per-q"></div>
+        </div>
 
-      <div class="card">
-        <h2 data-i18n="missedH">أكتر نقاط ناقصة في الفصل</h2>
-        <ul class="missed" id="missed"></ul>
-      </div>
+        <div class="card">
+          <h2 data-i18n="missedH">أكتر نقاط ناقصة في الفصل</h2>
+          <ul class="missed" id="missed"></ul>
+        </div>
 
-      <div class="card">
-        <h2 data-i18n="similarH">إجابات متشابهة (للمراجعة)</h2>
-        <div id="similar"></div>
-      </div>
+        <div class="card">
+          <h2 data-i18n="similarH">إجابات متشابهة (للمراجعة)</h2>
+          <div id="similar"></div>
+        </div>
 
-      <div class="card">
-        <h2 data-i18n="resultsH">النتائج</h2>
-        <div class="tablewrap">
-          <table><thead><tr><th data-i18n="thName">الطالب</th><th data-i18n="thScore">الدرجة</th><th data-i18n="thWhen">التسليم</th><th></th></tr></thead>
-          <tbody id="rows"></tbody></table>
+        <div class="card span2">
+          <h2 data-i18n="resultsH">النتائج</h2>
+          <div class="tablewrap">
+            <table><thead><tr><th data-i18n="thName">الطالب</th><th data-i18n="thScore">الدرجة</th><th data-i18n="thWhen">التسليم</th><th></th></tr></thead>
+            <tbody id="rows"></tbody></table>
+          </div>
         </div>
       </div>
     </section>

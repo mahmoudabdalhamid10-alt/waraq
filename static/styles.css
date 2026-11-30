@@ -254,3 +254,22 @@ html,body{max-width:100%;overflow-x:hidden}
 /* final: grid row so the question text truncates instead of pushing the row wide */
 .pc-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:baseline;width:100%}
 .pc-row .t{flex:none;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- wide teacher dashboard ---------- */
+.dashhero{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:22px 24px}
+.dashhero-main .big{font-size:52px}
+.dashhero-main p{margin:2px 0 0}
+.dashhero-stats{display:flex;gap:26px}
+.dashhero-stats div{text-align:center}
+.dashhero-stats b{display:block;font-size:24px;font-weight:800}
+.dashhero-stats span{font-size:12.5px;opacity:.9}
+.dashgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.dashgrid .card{margin-bottom:0}
+.dashgrid .span2{grid-column:1 / -1}
+@media (max-width:900px){.dashgrid{grid-template-columns:1fr}.dashhero-stats{gap:18px}}
+#dashboard h1{font-size:28px}
+@media (max-width:900px){#dashboard h1{font-size:22px}}
+/* landing: link row under the pills */
+.land-links2{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
+.land-links2 .link{width:auto;margin-top:0;text-align:start;font-size:13.5px}
+.land-links2 .ghostlink{width:auto;margin:0}
