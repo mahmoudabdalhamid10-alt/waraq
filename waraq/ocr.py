@@ -100,10 +100,11 @@ def image_to_text(path: str, lang: str | None = None):
         langs = [lang] if lang in ("ar", "en") else ["ar", "en"]
         if "ar" in langs and not _ensure_ara():
             langs = ["en"]
+        fast = os.environ.get("WARAQ_OCR_FAST") == "1"
         results = {}
         for lg in langs:
             text = _run(clean, lg)
-            if len(_numbered(text)) < 2:
+            if not fast and len(_numbered(text)) < 2:
                 alt = _run(clean, lg, psm=4)
                 if len(_numbered(alt)) > len(_numbered(text)):
                     text = alt
@@ -112,7 +113,7 @@ def image_to_text(path: str, lang: str | None = None):
         if results[best]["chars"] < 20:
             best = max(results, key=lambda k: results[k]["chars"])
         chosen = results[best]
-        alt = _run(clean, best, psm=6)
+        alt = chosen["text"] if fast else _run(clean, best, psm=6)
         return {
             "text": chosen["text"],
             "text_alt": alt,
