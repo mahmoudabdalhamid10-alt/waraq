@@ -312,6 +312,10 @@ async function runDemo(stage) {
   show("s-scan", 1);
   const res = await fetch(`/api/demo?lang=${lang}`).then((r) => r.json());
   state.questions = res.questions || [];
+  if (res.key_text && $("key-text")) {
+    $("key-text").value = res.key_text;
+    state.keyText = res.key_text;
+  }
   state.answers = {};
   (res.questions || []).forEach((q) => {
     const hit = (res.session.items || []).find((it) => String(it.number) === String(q.number));

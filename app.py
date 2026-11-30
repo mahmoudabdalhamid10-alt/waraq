@@ -466,11 +466,30 @@ DEMO_ANSWERS = {
 
 
 _DEMO_CACHE: dict = {}
+
+
+def _demo_key_text(payload: dict) -> dict:
+    """Make sure the sample payload carries its marking scheme as plain text.
+
+    The demo answer screen grades through /api/grade-sheet, which needs the key
+    text; without it every item comes back unscored with an empty reference.
+    """
+    if payload.get("key_text"):
+        return payload
+    lines = []
+    for it in ((payload.get("session") or {}).get("items") or []):
+        ref = (it.get("reference") or it.get("expected") or "").strip()
+        if ref:
+            lines.append(f'{it.get("number")}. {ref}')
+    payload["key_text"] = "\n".join(lines)
+    return payload
+
+
 for _lang in ("ar", "en"):
     _cached = ROOT / "data" / f"demo_{_lang}.json"
     if _cached.exists():
         try:
-            _DEMO_CACHE[_lang] = json.loads(_cached.read_text(encoding="utf-8"))
+            _DEMO_CACHE[_lang] = _demo_key_text(json.loads(_cached.read_text(encoding="utf-8")))
         except Exception:
             pass
 
@@ -484,7 +503,7 @@ async def demo(lang: str = "ar", refresh: int = 0):
     """
     lang = lang if lang in ("ar", "en") else "ar"
     if not refresh and lang in _DEMO_CACHE:
-        return _DEMO_CACHE[lang]
+        return _demo_key_text(_DEMO_CACHE[lang])
     sample = SAMPLES / ("mixed_ar_photo.jpg" if lang == "ar" else "mixed_en_photo.jpg")
     key_file = SAMPLES / ("answer_key_ar.json" if lang == "ar" else "answer_key_en.json")
     if not sample.exists():
@@ -512,8 +531,14 @@ async def demo(lang: str = "ar", refresh: int = 0):
     for idx, item in enumerate(session["items"]):
         item["number"] = str(questions[idx]["number"])
     explainer.explain_session(session, questions)
+    key_lines = []
+    for q in questions:
+        ref = (q.get("model_answer") or keys.get(str(q["number"])) or "").strip()
+        if ref:
+            key_lines.append(f'{q["number"]}. {ref}')
     payload = {"image": "/static/samples/" + sample.name, "lang": res["lang"],
                "confidence": res["score"], "text": res["text"],
+               "key_text": "\n".join(key_lines),
                "questions": _public_questions(questions), "session": session}
     _DEMO_CACHE[lang] = payload
     return payload

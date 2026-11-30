@@ -7,6 +7,7 @@ from .text import lang_of
 
 _AR = {
     "correct": "إجابة صحيحة.",
+    "no_key": "مفيش مفتاح إجابة للسؤال ده، فمتحسبش.",
     "wrong_choice": "الإجابة الصح {right}، وإجابتك كانت {got}.",
     "blank": "مفيش إجابة. الإجابة الصح {right}.",
     "missing_head": "إجابتك ناقصها:",
@@ -17,6 +18,7 @@ _AR = {
 }
 _EN = {
     "correct": "Correct.",
+    "no_key": "No answer key is attached to this question, so it was not scored.",
     "wrong_choice": "The right answer is {right}; you answered {got}.",
     "blank": "No answer given. The right answer is {right}.",
     "missing_head": "Your answer is missing:",
@@ -58,10 +60,12 @@ def explain(item: dict, options=None, lang: str | None = None) -> str:
         if score >= 100:
             return words["correct"]
         right = _label(options, expected, lang) or expected
+        if not expected:
+            return words["no_key"]
         if not given:
-            return words["blank"].format(right=right or "-")
+            return words["blank"].format(right=right)
         got = _label(options, given, lang) or given[:40]
-        return words["wrong_choice"].format(right=right or "-", got=got or "-")
+        return words["wrong_choice"].format(right=right, got=got)
 
     if item.get("off_topic"):
         return words["offtopic"]
