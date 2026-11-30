@@ -1,0 +1,10 @@
+.git
+__pycache__
+*.pyc
+.env
+data/*.db
+data/tmp
+tests
+tools
+*.png
+!static/**/*.png

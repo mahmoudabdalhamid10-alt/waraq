@@ -218,4 +218,9 @@ def html_to_pdf(html_text: str, timeout: int = 40) -> bytes:
 
 
 def class_pdf(paper, rows, summary, similar=None, lang="ar") -> bytes:
-    return html_to_pdf(report_html(paper, rows, summary, similar, lang))
+    """Browser render first; ReportLab fallback on hosts without Chrome."""
+    try:
+        return html_to_pdf(report_html(paper, rows, summary, similar, lang))
+    except Exception:
+        from waraq.pdf_simple import simple_pdf
+        return simple_pdf(paper, rows, summary, similar, lang)
