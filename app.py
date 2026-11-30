@@ -493,13 +493,21 @@ async def demo(lang: str = "ar", refresh: int = 0):
     res = await run_in_threadpool(_ocr_file, data, "JPEG", None)
     questions = questions_from_texts(res["text"], res.get("text_alt", ""))
     keys = json.loads(key_file.read_text(encoding="utf-8")) if key_file.exists() else {}
-    answers = DEMO_ANSWERS[lang]
-    items = []
     for q in questions:
+        key = keys.get(str(q["number"]))
+        if key and not q.get("model_answer"):
+            q["model_answer"] = key
+    items = []
+    # the demo student misses one question that has a marking-scheme answer,
+    # so the sample shows both a real score and a real explanation
+    wrong_idx = next((i for i, q in enumerate(questions)
+                      if (q.get("model_answer") or keys.get(str(q["number"])))), 0)
+    for idx, q in enumerate(questions):
         num = str(q["number"])
-        items.append({"number": num, "question": q["question"],
-                      "reference": keys.get(num, q.get("model_answer", "")),
-                      "qtype": q.get("qtype", "essay"), "answer": answers.get(num, "")})
+        right = q.get("model_answer") or keys.get(num) or ""
+        answer = _demo_wrong(q, lang) if idx == wrong_idx else right
+        items.append({"number": num, "question": q["question"], "reference": right,
+                      "qtype": q.get("qtype", "essay"), "answer": answer})
     session = grader.grade_session(items)
     for idx, item in enumerate(session["items"]):
         item["number"] = str(questions[idx]["number"])
