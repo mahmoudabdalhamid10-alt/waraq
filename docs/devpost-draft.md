@@ -57,6 +57,6 @@ The rules ask for accurate technologies and any significant limitations or exter
 
 ## Notes for Mo before submitting
 - The Devpost entry must be under your own account and your own words where it is first person. Say the word and I will adjust the voice.
-- The video still needs to be recorded; the submission asks for a demo video or a link to the live app.
+- The demo video is recorded (55 s, 1280x720, silent with on-screen titles): landing, exam, grading, teacher dashboard, student view, recorded on the live site. Upload it to YouTube or Vimeo and paste the link in the submission form.
 - Everything above is checked against the live app: the demo dashboard, the exports and the OCR flow all work at the URL above.
 - No AI-assistant mention is required by the rules, so none is included (Mo's standing rule).
