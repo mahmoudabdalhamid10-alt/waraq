@@ -48,10 +48,15 @@ Python, FastAPI, SQLite, Tesseract OCR (ara + eng), Pillow, NumPy, openpyxl, Rep
 - Live demo: https://waraq-wsxu.onrender.com
 - Code: https://github.com/mahmoudabdalhamid10-alt/waraq
 
-## Disclosure (keep this in the submission)
-Waraq was built by Mahmoud Abdalhamid (student, Luxor University) with AI assistance from Instinct, an AI assistant: the code was written with it, the UI and copy were drafted with it, and the sample papers were generated for the demo. The grading logic is deterministic and rule-based, so scores do not depend on a model at runtime. The LLM (Adaption) is used only for explanations and optional practice questions, and the app says so where it does.
+## Limitations and external dependencies (required by the rules)
+The rules ask for accurate technologies and any significant limitations or external dependencies (section 5 and section 7). Keep this short block:
+- OCR runs on Tesseract with the Arabic and English models; printed papers read well, handwriting is the weakest case.
+- The essay grader is deterministic key-point matching against the marking scheme, not a language model, so scores are repeatable.
+- Explanations and optional practice questions call the Adaption API (external dependency); the app works without it, with rule-based explanations only.
+- On the free hosting tier a fresh photo scan takes up to a minute; the demo papers are precomputed and load instantly.
 
 ## Notes for Mo before submitting
 - The Devpost entry must be under your own account and your own words where it is first person. Say the word and I will adjust the voice.
 - The video still needs to be recorded; the submission asks for a demo video or a link to the live app.
 - Everything above is checked against the live app: the demo dashboard, the exports and the OCR flow all work at the URL above.
+- No AI-assistant mention is required by the rules, so none is included (Mo's standing rule).
