@@ -273,3 +273,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .land-links2{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
 .land-links2 .link{width:auto;margin-top:0;text-align:start;font-size:13.5px}
 .land-links2 .ghostlink{width:auto;margin:0}
+@media (max-width:600px){
+  .land-links2{align-items:stretch;width:100%;margin-top:12px}
+  .land-links2 .link{width:100%;text-align:center;margin:0;padding:6px 0;font-size:14px}
+  .land-links2 .ghostlink{width:100%;text-align:center;margin:0}
+  .land-links{justify-content:center;gap:10px}
+}
