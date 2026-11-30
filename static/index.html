@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c7a58">
-<meta name="description" content="ورق: صوّر ورقة الامتحان، جاوب، واعرف درجتك وتصحيح مفصّل بالعربي أو الإنجليزي.">
+<meta name="description" content="ورق: صوّر ورقة الامتحان، جاوب، واعرف درجتك وتصحيح مفصّل بالعربي أو الإنجليزي. ولوحة مدرّس بنتائج الفصل.">
 <title>ورق · Waraq</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
@@ -14,9 +14,14 @@
 </head>
 <body dir="rtl">
 <div class="banner" id="offline-banner" role="status">بدون إنترنت · التصحيح شغال على الجهاز</div>
-<div class="app">
+<div class="app wide">
   <header class="top">
     <div class="brand"><span class="mark">و</span><span data-i18n="brand">ورق</span></div>
+    <nav class="topnav">
+      <a href="#how" data-i18n="navHow">إزاي بيشتغل</a>
+      <a href="#demo" data-i18n="navDemo">جرّبه</a>
+      <a href="#features" data-i18n="navFeatures">المميزات</a>
+    </nav>
     <button class="langbtn" id="langbtn" aria-label="Switch language" lang="en">EN</button>
   </header>
 
@@ -24,20 +29,105 @@
 
   <main>
     <section class="screen on" id="s-start">
-      <h1 data-i18n="h1">صوّر ورقة الامتحان. ورق يصحّحلك.</h1>
-      <p class="sub" data-i18n="sub">صورة واحدة من الموبايل: نقرا الأسئلة، تجاوب، وتاخد درجة وتصحيح مفصّل بالعربي أو الإنجليزي.</p>
-      <button class="cta" id="btn-camera">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <span data-i18n="ctaCamera">صوّر بالكاميرا</span>
-      </button>
-      <button class="cta ghost" id="btn-upload" data-i18n="ctaUpload">ارفع صورة من الجهاز</button>
-      <button class="link" id="btn-type" data-i18n="ctaType">أو اكتب النص بدل الصورة</button>
-      <button class="ghostlink" id="install" hidden style="margin:12px auto 0" data-i18n="install">ثبّت التطبيق على جهازك</button>
-      <div class="feats">
-        <div class="feat"><div class="ic" aria-hidden="true">◎</div><div><b data-i18n="f1t">يقرا العربي والإنجليزي</b><span data-i18n="f1s">صورة لورقة مطبوعة أو مكتوبة بخط اليد.</span></div></div>
-        <div class="feat"><div class="ic" aria-hidden="true">✓</div><div><b data-i18n="f2t">تصحيح على نقاط الإجابة</b><span data-i18n="f2s">يقولك غطّيت إيه وناقصك إيه، مش درجة وخلاص.</span></div></div>
-        <div class="feat"><div class="ic" aria-hidden="true">↺</div><div><b data-i18n="f3t">يشتغل بدون إنترنت</b><span data-i18n="f3s">التطبيق محفوظ على الجهاز، والتصحيح بيتم محليًا.</span></div></div>
+      <div class="land">
+        <div class="land-copy">
+          <span class="eyebrow" data-i18n="eyebrow">تصحيح أوراق الامتحانات · عربي وإنجليزي</span>
+          <h1 data-i18n="h1">صوّر ورقة الامتحان. ورق يصحّحلك.</h1>
+          <p class="sub" data-i18n="sub">صورة واحدة من الموبايل: نقرا الأسئلة، تجاوب، وتاخد درجة وتصحيح مفصّل بالعربي أو الإنجليزي.</p>
+          <div class="land-cta">
+            <button class="cta" id="btn-camera">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span data-i18n="ctaCamera">صوّر بالكاميرا</span>
+            </button>
+            <button class="cta ghost" id="btn-upload" data-i18n="ctaUpload">ارفع صورة من الجهاز</button>
+          </div>
+          <div class="land-links">
+            <a class="pill" href="/?demo=ar" data-i18n="ctaDemo">جرّب امتحان جاهز</a>
+            <a class="pill" id="dash-link" href="#demo" data-i18n="ctaDash">لوحة المدرّس</a>
+            <button class="link" id="btn-type" data-i18n="ctaType">أو اكتب النص بدل الصورة</button>
+          </div>
+          <button class="ghostlink" id="install" hidden data-i18n="install">ثبّت التطبيق على جهازك</button>
+          <ul class="trust">
+            <li data-i18n="t1">يشتغل بدون إنترنت</li>
+            <li data-i18n="t2">قراءة عربي وإنجليزي</li>
+            <li data-i18n="t3">تصحيح على نقاط الإجابة</li>
+          </ul>
+        </div>
+
+        <div class="land-side">
+          <div class="preview-card" id="hero-preview">
+            <div class="pc-head">
+              <span class="pc-title" data-i18n="pvTitle">نتيجة تجريبية</span>
+              <span class="badge" id="pv-badge" data-i18n="pvBadge">من الورقة نفسها</span>
+            </div>
+            <div class="pc-score">
+              <div class="ring" id="pv-ring" style="--p:0"><span id="pv-score">·</span></div>
+              <div class="pc-score-meta">
+                <b id="pv-verdict" data-i18n="pvLoading">بنحمّل النتيجة…</b>
+                <small data-i18n="outOf">من 100</small>
+              </div>
+            </div>
+            <div class="pc-rows" id="pv-rows">
+              <div class="sk lg"></div><div class="sk"></div><div class="sk sm"></div>
+            </div>
+            <div class="pc-foot"><span id="pv-weak"></span></div>
+          </div>
+        </div>
       </div>
+
+      <section class="band" id="how">
+        <h2 data-i18n="howH">أربع خطوات، من الصورة للدرجة</h2>
+        <div class="steps4">
+          <div class="stepcard"><b>1</b><span data-i18n="s1">صوّر الورقة</span><small data-i18n="s1d">كاميرا أو صورة من الجهاز</small></div>
+          <div class="stepcard"><b>2</b><span data-i18n="s2">نقرا الأسئلة</span><small data-i18n="s2d">OCR عربي وإنجليزي على السيرفر</small></div>
+          <div class="stepcard"><b>3</b><span data-i18n="s3">تجاوب</span><small data-i18n="s3d">اختيار من متعدد، صح/غلط، أو مقالي</small></div>
+          <div class="stepcard"><b>4</b><span data-i18n="s4">درجة وتصحيح</span><small data-i18n="s4d">نقاط مغطّاة، ناقصة، وشرح لكل سؤال</small></div>
+        </div>
+      </section>
+
+      <section class="band" id="demo">
+        <h2 data-i18n="demoH">جرّبه على طول، من غير ما تصوّر حاجة</h2>
+        <div class="showcase">
+          <article class="bigcard">
+            <span class="tag" data-i18n="tagStudent">للطالب</span>
+            <h3 data-i18n="d1t">امتحان تجريبي كامل</h3>
+            <p data-i18n="d1s">ورقة عربية جاهزة، جاوب عليها وشوف الدرجة والشرح سؤال بسؤال.</p>
+            <a class="cta small" href="/?demo=ar" data-i18n="d1c">ابدأ الامتحان التجريبي</a>
+          </article>
+          <article class="bigcard">
+            <span class="tag" data-i18n="tagTeacher">للمدرّس</span>
+            <h3 data-i18n="d2t">لوحة نتائج الفصل</h3>
+            <p data-i18n="d2s">متوسط الفصل، أضعف النقاط، تنبيه تشابه الإجابات، وتصدير Excel وCSV وPDF.</p>
+            <a class="cta small ghost" id="dash-link2" href="#demo" data-i18n="d2c">افتح لوحة المدرّس</a>
+          </article>
+          <article class="bigcard">
+            <span class="tag" data-i18n="tagSample">نماذج</span>
+            <h3 data-i18n="d3t">ورق جاهز للتصوير</h3>
+            <p data-i18n="d3s">نموذجين مطبوعين (عربي وإنجليزي) تقدر تصوّرهم وتجرّب القراءة بنفسك.</p>
+            <a class="cta small ghost" href="/static/samples/mixed_ar_photo.jpg" target="_blank" rel="noopener" data-i18n="d3c">شوف نموذج ورقة</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="features">
+        <h2 data-i18n="featH">كل حاجة محتاجها للتصحيح</h2>
+        <div class="featgrid">
+          <div class="feat"><div class="ic" aria-hidden="true">◎</div><div><b data-i18n="f1t">يقرا العربي والإنجليزي</b><span data-i18n="f1s">صورة لورقة مطبوعة أو مكتوبة بخط اليد.</span></div></div>
+          <div class="feat"><div class="ic" aria-hidden="true">✓</div><div><b data-i18n="f2t">تصحيح على نقاط الإجابة</b><span data-i18n="f2s">يقولك غطّيت إيه وناقصك إيه، مش درجة وخلاص.</span></div></div>
+          <div class="feat"><div class="ic" aria-hidden="true">↺</div><div><b data-i18n="f3t">يشتغل بدون إنترنت</b><span data-i18n="f3s">التطبيق محفوظ على الجهاز، والتصحيح بيتم محليًا.</span></div></div>
+          <div class="feat"><div class="ic" aria-hidden="true">▤</div><div><b data-i18n="f4t">تصدير نتائج الفصل</b><span data-i18n="f4s">Excel وCSV وPDF من لوحة المدرّس.</span></div></div>
+          <div class="feat"><div class="ic" aria-hidden="true">◈</div><div><b data-i18n="f5t">شرح لكل سؤال غلط</b><span data-i18n="f5s">سبب الغلط والإجابة الصح، بالعربي أو الإنجليزي.</span></div></div>
+          <div class="feat"><div class="ic" aria-hidden="true">⌾</div><div><b data-i18n="f6t">تنبيه تشابه الإجابات</b><span data-i18n="f6s">يرشّح إجابات متشابهة للمراجعة، مش حكم نهائي.</span></div></div>
+        </div>
+      </section>
+
+      <section class="band closing">
+        <div>
+          <h2 data-i18n="clH">ابدأ بورقة واحدة</h2>
+          <p data-i18n="clS">مفيش تسجيل ومفيش حساب: صوّر، جاوب، واعرف مستواك.</p>
+        </div>
+        <button class="cta small" id="btn-camera2" data-i18n="ctaCamera">صوّر بالكاميرا</button>
+      </section>
     </section>
 
     <section class="screen" id="s-type">

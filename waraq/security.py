@@ -121,7 +121,10 @@ def client_ip(request) -> str:
 
 def bucket_for(path: str, method: str):
     """Pick (bucket, requests per minute) for a request path."""
-    if path.startswith("/api/ocr") or path.startswith("/api/demo") or path.endswith("/from-image"):
+    if path.startswith("/api/demo"):
+        # cached demo payloads: cheap, and the landing page reads them on every load
+        return "demo", 120
+    if path.startswith("/api/ocr") or path.endswith("/from-image"):
         return "ocr", 20
     if "export" in path or path.endswith("/pdf") or path.endswith("/similar"):
         return "export", 20

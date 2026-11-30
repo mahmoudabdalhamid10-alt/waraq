@@ -57,6 +57,53 @@ let lang = "ar";
 const state = { questions: [], answers: {}, session: null, keyText: "" };
 const $ = (id) => document.getElementById(id);
 const t = (k) => T[lang][k] || k;
+Object.assign(T.ar, {
+  navHow: "إزاي بيشتغل", navDemo: "جرّبه", navFeatures: "المميزات",
+  eyebrow: "تصحيح أوراق الامتحانات · عربي وإنجليزي",
+  ctaDemo: "جرّب امتحان جاهز", ctaDash: "لوحة المدرّس",
+  t1: "يشتغل بدون إنترنت", t2: "قراءة عربي وإنجليزي", t3: "تصحيح على نقاط الإجابة",
+  pvTitle: "نتيجة تجريبية", pvBadge: "من الورقة نفسها", pvLoading: "بنحمّل النتيجة…",
+  pvSub: "على ورقة تجريبية", pvWeak: "أضعف نقطة:",
+  howH: "أربع خطوات، من الصورة للدرجة",
+  s1: "صوّر الورقة", s1d: "كاميرا أو صورة من الجهاز",
+  s2: "نقرا الأسئلة", s2d: "OCR عربي وإنجليزي على السيرفر",
+  s3: "تجاوب", s3d: "اختيار من متعدد، صح/غلط، أو مقالي",
+  s4: "درجة وتصحيح", s4d: "نقاط مغطّاة، ناقصة، وشرح لكل سؤال",
+  demoH: "جرّبه على طول، من غير ما تصوّر حاجة",
+  tagStudent: "للطالب", tagTeacher: "للمدرّس", tagSample: "نماذج",
+  d1t: "امتحان تجريبي كامل", d1s: "ورقة عربية جاهزة، جاوب عليها وشوف الدرجة والشرح سؤال بسؤال.", d1c: "ابدأ الامتحان التجريبي",
+  d2t: "لوحة نتائج الفصل", d2s: "متوسط الفصل، أضعف النقاط، تنبيه تشابه الإجابات، وتصدير Excel وCSV وPDF.", d2c: "افتح لوحة المدرّس",
+  d3t: "ورق جاهز للتصوير", d3s: "نموذجين مطبوعين (عربي وإنجليزي) تقدر تصوّرهم وتجرّب القراءة بنفسك.", d3c: "شوف نموذج ورقة",
+  featH: "كل حاجة محتاجها للتصحيح",
+  f4t: "تصدير نتائج الفصل", f4s: "Excel وCSV وPDF من لوحة المدرّس.",
+  f5t: "شرح لكل سؤال غلط", f5s: "سبب الغلط والإجابة الصح، بالعربي أو الإنجليزي.",
+  f6t: "تنبيه تشابه الإجابات", f6s: "يرشّح إجابات متشابهة للمراجعة، مش حكم نهائي.",
+  clH: "ابدأ بورقة واحدة", clS: "مفيش تسجيل ومفيش حساب: صوّر، جاوب، واعرف مستواك."
+});
+Object.assign(T.en, {
+  navHow: "How it works", navDemo: "Try it", navFeatures: "Features",
+  eyebrow: "Exam-paper grading · Arabic and English",
+  ctaDemo: "Try a ready exam", ctaDash: "Teacher dashboard",
+  t1: "Works offline", t2: "Reads Arabic and English", t3: "Grades against key points",
+  pvTitle: "Sample result", pvBadge: "From the sample paper", pvLoading: "Loading a result…",
+  pvSub: "on a sample paper", pvWeak: "Weakest point:",
+  howH: "Four steps from photo to score",
+  s1: "Photograph the paper", s1d: "Camera or an image from the device",
+  s2: "We read the questions", s2d: "Arabic and English OCR on the server",
+  s3: "You answer", s3d: "Multiple choice, true/false, or essay",
+  s4: "Score and feedback", s4d: "Points covered, points missing, and an explanation per question",
+  demoH: "Try it now, without photographing anything",
+  tagStudent: "For students", tagTeacher: "For teachers", tagSample: "Samples",
+  d1t: "A full sample exam", d1s: "A ready Arabic paper: answer it and see the score and a per-question explanation.", d1c: "Start the sample exam",
+  d2t: "Class results dashboard", d2s: "Class average, weakest points, similar-answer flags, and Excel, CSV and PDF export.", d2c: "Open the dashboard",
+  d3t: "Papers ready to photograph", d3s: "Two printed samples (Arabic and English) you can photograph and read yourself.", d3c: "See a sample paper",
+  featH: "Everything the grading needs",
+  f4t: "Class results export", f4s: "Excel, CSV and PDF from the teacher dashboard.",
+  f5t: "An explanation for every miss", f5s: "Why it was wrong and the right answer, in Arabic or English.",
+  f6t: "Similar-answer flags", f6s: "Surfaces look-alike answers for review, not as a verdict.",
+  clH: "Start with one paper", clS: "No sign-up and no account: photograph, answer, and see where you stand."
+});
+
 const esc = (s) => window.WaraqUI.esc(s);
 const toast = (m) => window.WaraqUI.toast(m);
 
@@ -81,10 +128,12 @@ function setLang(next) {
     if (!el.dataset.i18nPh) el.placeholder = t("yourAnswer");
   });
   if (state.session) renderResult(state.session);
+  if (typeof renderLanding === "function") renderLanding();
 }
 
 function show(id, step) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
+  document.querySelector(".app").classList.toggle("wide", id === "s-start");
   document.querySelectorAll("#steps i").forEach((el, i) => el.classList.toggle("on", i < step));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -278,8 +327,48 @@ async function runDemo(stage) {
   }
 }
 
+async function renderLanding() {
+  const rows = $("pv-rows");
+  if (!rows) return;
+  try {
+    const d = await fetch(`/api/demo?lang=${lang}`).then((r) => r.json());
+    const session = d && d.session;
+    if (!session) throw new Error("no demo");
+    const marks = {};
+    (d.questions || []).forEach((q) => { marks[String(q.number)] = Number(q.marks) || 5; });
+    const total = Math.round(Number(session.total) || 0);
+    $("pv-ring").style.setProperty("--p", total);
+    $("pv-score").textContent = total;
+    $("pv-verdict").textContent = verdictOf(total) + " · " + t("pvSub");
+    const items = (session.items || []).slice(0, 5);
+    rows.innerHTML = items.map((it) => {
+      const m = marks[String(it.number)] || 5;
+      const sc = Math.round(Number(it.score) || 0);
+      const pct = Math.max(0, Math.min(100, Math.round((sc / m) * 100)));
+      const cls = pct >= 70 ? "" : pct >= 40 ? "mid" : "low";
+      return `<div class="pc-item"><div class="pc-row"><span class="n">${esc(it.number)}</span>
+        <span class="t" dir="auto">${esc(String(it.question || "").slice(0, 64))}</span>
+        <span class="s">${sc}</span></div>
+        <div class="pc-bar"><i class="${cls}" style="width:${pct}%"></i></div></div>`;
+    }).join("");
+    const weak = session.weakest;
+    const weakText = typeof weak === "string" ? weak : (weak && (weak.point || weak.text)) || "";
+    $("pv-weak").textContent = weakText ? t("pvWeak") + " " + weakText.slice(0, 90) : "";
+  } catch (e) {
+    rows.innerHTML = "";
+  }
+  try {
+    const p = await fetch(`/api/demo/paper?lang=${lang}`).then((r) => r.json());
+    if (p && p.teacher_url) {
+      $("dash-link").href = p.teacher_url;
+      $("dash-link2").href = p.teacher_url;
+    }
+  } catch (e) { /* the dashboard link stays on the demo section */ }
+}
+
 $("langbtn").onclick = () => setLang(lang === "ar" ? "en" : "ar");
 $("btn-camera").onclick = () => $("file").click();
+$("btn-camera2").onclick = () => $("file").click();
 $("btn-upload").onclick = () => $("file").click();
 $("file").onchange = (e) => { onFile(e.target.files[0]); e.target.value = ""; };
 $("btn-answer").onclick = () => {
@@ -311,3 +400,4 @@ $("key-text").addEventListener("input", () => { state.keyText = $("key-text").va
 const params = new URLSearchParams(location.search);
 setLang(params.get("lang") === "en" ? "en" : "ar");
 if (params.get("demo")) runDemo(params.get("demo")).catch(() => toast(t("err")));
+else renderLanding();

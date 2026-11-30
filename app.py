@@ -511,6 +511,65 @@ async def demo(lang: str = "ar", refresh: int = 0):
     return payload
 
 
+_DEMO_PAPER: dict = {}
+
+DEMO_CLASS = {
+    "ar": ["منى عبد الرحمن", "أحمد سيد", "سارة محمود", "يوسف علي", "هبة إبراهيم", "كريم فتحي"],
+    "en": ["Mona Abdelrahman", "Ahmed Sayed", "Sara Mahmoud", "Youssef Ali", "Heba Ibrahim"],
+}
+DEMO_STRENGTH = [1.0, 0.8, 0.6, 0.4, 1.0, 0.2]
+
+
+def _demo_wrong(question, lang):
+    """A plausible wrong answer for a demo student: another option, or a blank essay."""
+    opts = question.get("options") or []
+    if opts:
+        return opts[-1]["letter"]
+    return "مش متأكد" if lang == "ar" else "Not sure"
+
+
+def _demo_answers(paper, ratio, lang):
+    answers = {}
+    qs = paper["questions"]
+    keep = max(0, int(round(len(qs) * ratio)))
+    for idx, q in enumerate(qs):
+        num = str(q["number"])
+        right = (q.get("model_answer") or "").strip()
+        answers[num] = right if (idx < keep and right) else _demo_wrong(q, lang)
+    return answers
+
+
+@app.get("/api/demo/paper")
+def demo_paper(lang: str = "ar"):
+    """A ready-made paper plus a class of submissions, so the dashboard has real data."""
+    lang = lang if lang in ("ar", "en") else "ar"
+    if lang in _DEMO_PAPER:
+        return _DEMO_PAPER[lang]
+    payload = _DEMO_CACHE.get(lang)
+    key_file = SAMPLES / ("answer_key_ar.json" if lang == "ar" else "answer_key_en.json")
+    if not payload:
+        return JSONResponse({"error": "demo_missing"}, status_code=503)
+    keys = json.loads(key_file.read_text(encoding="utf-8")) if key_file.exists() else {}
+    questions = questions_from_texts(payload.get("text") or "", "")
+    for q in questions:
+        key = keys.get(str(q["number"]))
+        if key and not q.get("model_answer"):
+            q["model_answer"] = key
+    title = ("امتحان تجريبي · مقدمة في الذكاء الاصطناعي" if lang == "ar"
+             else "Demo paper · Introduction to Artificial Intelligence")
+    paper = db.create_paper(title, payload.get("text") or "", questions, lang)
+    names = DEMO_CLASS[lang]
+    for idx, name in enumerate(names):
+        answers = _demo_answers(paper, DEMO_STRENGTH[idx % len(DEMO_STRENGTH)], lang)
+        session = _grade_items(paper, answers)
+        db.add_result(paper["code"], name, answers, session["items"], session["total"])
+    out = {"code": paper["code"], "token": paper["token"], "count": len(names),
+           "teacher_url": f"/t/{paper['code']}?k={paper['token']}",
+           "student_url": f"/s/{paper['code']}"}
+    _DEMO_PAPER[lang] = out
+    return out
+
+
 # ---------------------------------------------------------------- teacher API
 @app.post("/api/papers")
 def create_paper(body: PaperIn, request: Request):

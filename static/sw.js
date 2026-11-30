@@ -1,5 +1,5 @@
 /* Waraq service worker: app shell offline, never cache private result pages. */
-const CACHE = "waraq-v1";
+const CACHE = "waraq-v2";
 const SHELL = [
   "/", "/static/styles.css", "/static/pwa.js", "/static/app.js", "/static/grader.js",
   "/static/exam.js", "/static/result.js", "/static/teacher.js", "/static/offline.html",
