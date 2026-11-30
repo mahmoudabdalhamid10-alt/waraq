@@ -1,0 +1,10 @@
+# secrets and local state
+.env
+data/*.db
+data/tmp/
+__pycache__/
+*.pyc
+.DS_Store
+# generated sample papers: keep the photos and answer keys, drop the 2 MB scans
+data/samples/*_clean.png
+static/samples/*_clean.png

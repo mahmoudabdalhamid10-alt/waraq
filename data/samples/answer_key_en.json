@@ -1,0 +1,7 @@
+{
+ "1": "B",
+ "2": "False",
+ "3": "Supervised learning learns from labelled data where each example has the right answer, like spam filtering. Unsupervised learning works on unlabelled data and finds structure, like grouping customers into segments.",
+ "4": "True",
+ "5": "The function takes a list of numbers, checks it is not empty, adds them, divides by the count and returns the average, because dividing by zero is an error."
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c7a58">
+<title>ورق · ورقة الامتحان</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body dir="rtl">
+<div class="banner" id="offline-banner" role="status">بدون إنترنت · التصحيح شغال على الجهاز</div>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark">و</span><span>ورق</span></div>
+    <button class="langbtn" id="langbtn" aria-label="Switch language" lang="en">EN</button>
+  </header>
+  <div class="steps" id="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <main>
+    <section class="screen on" id="s-exam">
+      <h1 id="paper-title">…</h1>
+      <p class="sub" id="paper-sub"></p>
+      <div class="card" id="load-card" aria-hidden="true"><div class="sk lg"></div><div class="sk"></div><div class="sk sm"></div></div>
+      <div id="load-error"></div>
+      <div class="card">
+        <label for="student" data-i18n="nameL">اسمك (اختياري)</label>
+        <input type="text" id="student" dir="auto" maxlength="60" placeholder="محمود">
+        <p class="hint" style="text-align:start;margin-top:8px" data-i18n="privacy">اسمك بس هو اللي بيتبعت للمدرّس، من غير إيميل أو رقم.</p>
+      </div>
+      <div id="questions"></div>
+      <button class="cta ghost" id="btn-photo" data-i18n="photoBtn">صوّر ورقة إجابتك بدل الكتابة</button>
+      <input type="file" id="answer-file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+      <div id="ocr-msg" class="hint" role="status"></div>
+      <button class="cta" id="btn-submit" style="margin-top:12px" data-i18n="submit">سلّم وصحّح</button>
+    </section>
+    <section class="screen" id="s-done">
+      <div class="card">
+        <div class="ring" id="ring" role="img" aria-label="score"><span id="ring-num">0</span></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div id="result-items"></div>
+      <div class="weak" id="weak" hidden></div>
+      <a class="cta" id="result-link" style="text-decoration:none;margin-top:14px" data-i18n="shareResult">افتح كارت النتيجة</a>
+      <a class="ghostlink" id="pdf-link" style="margin:10px auto 0;text-decoration:none" data-i18n="pdf">نزّل النتيجة PDF</a>
+    </section>
+  </main>
+  <footer data-i18n="footer">ورق · تصحيح فوري على الجهاز.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/pwa.js"></script>
+<script src="/static/grader.js"></script>
+<script src="/static/exam.js"></script>
+</body>
+</html>

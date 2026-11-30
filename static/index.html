@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c7a58">
+<meta name="description" content="ورق: صوّر ورقة الامتحان، جاوب، واعرف درجتك وتصحيح مفصّل بالعربي أو الإنجليزي.">
+<title>ورق · Waraq</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Waraq">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body dir="rtl">
+<div class="banner" id="offline-banner" role="status">بدون إنترنت · التصحيح شغال على الجهاز</div>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark">و</span><span data-i18n="brand">ورق</span></div>
+    <button class="langbtn" id="langbtn" aria-label="Switch language" lang="en">EN</button>
+  </header>
+
+  <div class="steps" id="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <main>
+    <section class="screen on" id="s-start">
+      <h1 data-i18n="h1">صوّر ورقة الامتحان. ورق يصحّحلك.</h1>
+      <p class="sub" data-i18n="sub">صورة واحدة من الموبايل: نقرا الأسئلة، تجاوب، وتاخد درجة وتصحيح مفصّل بالعربي أو الإنجليزي.</p>
+      <button class="cta" id="btn-camera">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span data-i18n="ctaCamera">صوّر بالكاميرا</span>
+      </button>
+      <button class="cta ghost" id="btn-upload" data-i18n="ctaUpload">ارفع صورة من الجهاز</button>
+      <button class="link" id="btn-type" data-i18n="ctaType">أو اكتب النص بدل الصورة</button>
+      <button class="ghostlink" id="install" hidden style="margin:12px auto 0" data-i18n="install">ثبّت التطبيق على جهازك</button>
+      <div class="feats">
+        <div class="feat"><div class="ic" aria-hidden="true">◎</div><div><b data-i18n="f1t">يقرا العربي والإنجليزي</b><span data-i18n="f1s">صورة لورقة مطبوعة أو مكتوبة بخط اليد.</span></div></div>
+        <div class="feat"><div class="ic" aria-hidden="true">✓</div><div><b data-i18n="f2t">تصحيح على نقاط الإجابة</b><span data-i18n="f2s">يقولك غطّيت إيه وناقصك إيه، مش درجة وخلاص.</span></div></div>
+        <div class="feat"><div class="ic" aria-hidden="true">↺</div><div><b data-i18n="f3t">يشتغل بدون إنترنت</b><span data-i18n="f3s">التطبيق محفوظ على الجهاز، والتصحيح بيتم محليًا.</span></div></div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-type">
+      <h1 data-i18n="typeH">اكتب ورقة الامتحان</h1>
+      <p class="sub" data-i18n="typeSub">الصق الأسئلة، كل سؤال في سطر مرقّم. وتقدر تلصق الإجابة النموذجية كمان.</p>
+      <div class="card">
+        <label for="type-text" data-i18n="typeL">الأسئلة</label>
+        <textarea id="type-text" rows="8" dir="rtl"></textarea>
+        <label for="type-key" style="margin-top:12px" data-i18n="keyL">الإجابة النموذجية (اختياري)</label>
+        <textarea id="type-key" rows="4" dir="rtl"></textarea>
+      </div>
+      <button class="cta" id="btn-type-go" data-i18n="typeGo">يلا نجاوب</button>
+      <button class="link" id="btn-type-back" data-i18n="ctaBack">رجوع</button>
+    </section>
+
+    <section class="screen" id="s-scan">
+      <h1 data-i18n="scanH">بنقرا الورقة…</h1>
+      <p class="sub" data-i18n="scanSub">ثواني، بنطلّع الأسئلة من الصورة.</p>
+      <div class="card" id="scan-preview"></div>
+      <div class="card" aria-hidden="true"><div class="sk lg"></div><div class="sk"></div><div class="sk sm"></div></div>
+    </section>
+
+    <section class="screen" id="s-review">
+      <h1 data-i18n="revH">لقينا الأسئلة</h1>
+      <p class="sub" id="revSub"></p>
+      <div class="card" id="rev-meta"></div>
+      <div class="card">
+        <details>
+          <summary data-i18n="keyToggle">عندك الإجابة النموذجية؟ ضيفها لتصحيح أدق</summary>
+          <textarea id="key-text" rows="5" style="margin-top:10px" data-i18n-ph="keyPh"></textarea>
+        </details>
+      </div>
+      <div id="rev-questions"></div>
+      <button class="cta" id="btn-answer" data-i18n="ctaAnswer">يلا نجاوب</button>
+      <button class="link" id="btn-back" data-i18n="ctaBack">جرّب صورة تانية</button>
+    </section>
+
+    <section class="screen" id="s-answer">
+      <h1 data-i18n="ansH">اكتب إجاباتك</h1>
+      <p class="sub" id="ansSub"></p>
+      <div id="ans-questions"></div>
+      <button class="cta" id="btn-grade" data-i18n="ctaGrade">صحّح إجاباتي</button>
+    </section>
+
+    <section class="screen" id="s-result">
+      <div class="card">
+        <div class="ring" id="ring" role="img" aria-label="score"><span id="ring-num">0</span></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div id="result-items"></div>
+      <div class="weak" id="weak" hidden></div>
+      <button class="cta" id="btn-new" style="margin-top:16px" data-i18n="ctaNew">ورقة جديدة</button>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">ورق · تصحيح فوري، وتقدر تشتغل بدون إنترنت.</footer>
+</div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/pwa.js"></script>
+<script src="/static/grader.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
