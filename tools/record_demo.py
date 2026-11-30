@@ -46,6 +46,15 @@ OVERLAY_JS = r"""
     #__wtitle.on{opacity:1;transform:translateY(0);}
     #__wtitle .t{font-size:26px;font-weight:650;letter-spacing:-.2px;line-height:1.2;}
     #__wtitle .s{margin-top:5px;font-size:15px;font-weight:450;opacity:.78;line-height:1.35;}
+    #__wend{position:fixed;inset:0;background:#0b0b10;color:#fff;z-index:2147483647;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      opacity:0;transition:opacity .6s ease;pointer-events:none;}
+    #__wend.on{opacity:1;}
+    #__wend .h{font-size:56px;font-weight:700;letter-spacing:-1px;}
+    #__wend .s{font-size:20px;opacity:.72;margin-top:-6px;}
+    #__wend .u{font-size:22px;font-weight:500;opacity:.95;}
+    #__wend .k{font-size:15px;opacity:.55;margin-top:10px;}
   `;
 
   function ready() {
@@ -82,6 +91,24 @@ OVERLAY_JS = r"""
     r.classList.remove('go');
     void r.offsetWidth;
     r.classList.add('go');
+  };
+  window.__wend = (headline, sub, live, repo) => {
+    ready();
+    var host = document.body || document.documentElement;
+    var card = document.getElementById('__wend');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = '__wend';
+      host.appendChild(card);
+    }
+    card.innerHTML = '';
+    var h = document.createElement('div'); h.className = 'h'; h.textContent = headline;
+    var s2 = document.createElement('div'); s2.className = 's'; s2.textContent = sub;
+    var l = document.createElement('div'); l.className = 'u'; l.textContent = live;
+    var r = document.createElement('div'); r.className = 'u'; r.textContent = repo;
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = 'Free for teachers. Works in Arabic and English.';
+    card.appendChild(h); card.appendChild(s2); card.appendChild(l); card.appendChild(r); card.appendChild(k);
+    card.classList.add('on');
   };
   window.__wtitle = (main, sub) => {
     ready();
@@ -206,10 +233,15 @@ def main():
         page.wait_for_timeout(800)
         hide_title(page)
 
-        # 6. closing card --------------------------------------------------
+        # 6. closing title card --------------------------------------------
         load(page, f"{BASE}/?lang=en", settle=1.0)
         move(page, 640, 560, hold=0.6)
-        title(page, "Waraq", f"{HOST_LABEL} - free for teachers", hold=2.8)
+        title(page, "Waraq", "Try it on your own paper.", hold=1.6)
+        hide_title(page)
+        page.evaluate("() => window.__wend('Waraq', 'Photograph the paper. Waraq grades it.', "
+                      "'Live app: https://waraq-wsxu.onrender.com', "
+                      "'Code: github.com/mahmudabdalhamid10-alt/waraq')")
+        page.wait_for_timeout(4200)
 
         ctx.close()
         browser.close()
