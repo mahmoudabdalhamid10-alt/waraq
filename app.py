@@ -466,6 +466,13 @@ DEMO_ANSWERS = {
 
 
 _DEMO_CACHE: dict = {}
+for _lang in ("ar", "en"):
+    _cached = ROOT / "data" / f"demo_{_lang}.json"
+    if _cached.exists():
+        try:
+            _DEMO_CACHE[_lang] = json.loads(_cached.read_text(encoding="utf-8"))
+        except Exception:
+            pass
 
 
 @app.get("/api/demo")
